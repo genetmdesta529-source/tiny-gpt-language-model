@@ -139,31 +139,30 @@ After training has saved the checkpoint, run:
 ```
 
 This loads the saved checkpoint and generates text for the prompts configured in `generate.py`. It should not run the training loop again.
+### Sample Generated Outputs
 
-## Generated Samples
-
-Record three samples from your **latest** run of `generate.py` below. Include each prompt and the exact output produced by your model.
-
-### Sample 1
+The following samples were produced by running `generate.py` with the saved TinyGPT checkpoint.
 
 **Prompt:** `The student`
 
-**Generated output:**  
-Paste the latest output here.
-
-### Sample 2
+**Generated output:**
+```text
+The studentboat , the to multiple the the the discipline Music the the the incorporating escorted citizen the the the the the the , the the While the the the While
+```
 
 **Prompt:** `Machine learning`
 
-**Generated output:**  
-Paste the latest output here.
-
-### Sample 3
+**Generated output:**
+```text
+Machine learning the the director recycled arsenal the the the While the the the the incorporating While are , the the the the the , the the While the the the While
+```
 
 **Prompt:** `The history of`
 
-**Generated output:**  
-Paste the latest output here.
+**Generated output:**
+```text
+The history of , Governor the the the the the discipline Music the the the incorporating the the the the the the the the , the the While the the the While While
+```
 
 ## Run the Django Web Application
 
