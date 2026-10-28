@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TinyGPT Text Generator</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'generator/style.css' %}">
+</head>
+
+<body>
+    <main class="container">
+        <h1>TinyGPT</h1>
+        <p class="subtitle">A tiny language model built with PyTorch</p>
+
+        <form id="prompt-form">
+            {% csrf_token %}
+            <label for="prompt">Enter your prompt</label>
+
+            <textarea id="prompt" name="prompt" placeholder="For example: Machine learning" maxlength="500"
+                required></textarea>
+
+            <button id="generate-button" type="submit">
+                Generate text
+            </button>
+        </form>
+
+        <section class="result-section">
+            <h2>Generated text</h2>
+            <p id="status" role="status"></p>
+            <div id="result" aria-live="polite">
+                Your generated text will appear here.
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const form = document.querySelector("#prompt-form");
+        const promptInput = document.querySelector("#prompt");
+        const result = document.querySelector("#result");
+        const status = document.querySelector("#status");
+        const button = document.querySelector("#generate-button");
+
+        form.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const prompt = promptInput.value.trim();
+
+            if (!prompt) {
+                status.textContent = "Please enter a prompt.";
+                return;
+            }
+
+            button.disabled = true;
+            status.textContent = "Generating text...";
+            result.textContent = "";
+
+            try {
+                const response = await fetch("/generate/", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRFToken": form.querySelector(
+                            "[name=csrfmiddlewaretoken]"
+                        ).value
+                    },
+                    body: JSON.stringify({ prompt: prompt })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Something went wrong.");
+                }
+
+                result.textContent = data.generated_text;
+                status.textContent = "Generation complete.";
+            } catch (error) {
+                status.textContent = error.message;
+            } finally {
+                button.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>
